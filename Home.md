@@ -2,12 +2,12 @@
 
 * Discovery
 > 1. [ARP Scan](ARPScan)
-> 2. [ICMP Scan]()
+> 2. [ICMP Scan](ICMPScan)
 * Networking
-> 1. [IPHelper]()
-> 2. [Taceroute]()
+> 1. [IPHelper](IPHelper)
+> 2. [Taceroute](Traceroute)
 * Types
-> 1. [Host]()
-> 2. [Port]()
-> 3. [Route]()
-> 4. [Hop]()
+> 1. [Host](Host)
+> 2. [Port](Port)
+> 3. [Route](Route)
+> 4. [Hop](Hop)
