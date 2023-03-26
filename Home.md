@@ -1,13 +1,18 @@
 # Welcome to the NetInspect Library wiki!
+NetInspectLib is a C# library written in dotNET 7 that provides an easy interface to various network admin tasks, like Host Discovery, Host Scanning, Traceroute's etc. This library can be used by software developers who want to incorporate networking functionality into their applications.
 
-* [Discovery](Discovery)
-> 1. [ARP Scan](Discovery#arp-scan-class)
-> 2. [ICMP Scan](Discovery#icmp-scan-class)
-* [Networking](Networking)
-> 1. [IPHelper](Networking#iphelper-class)
-> 2. [Traceroute](Networking#traceroute-class)
-* [Types](Types)
-> 1. [Host](Types#class-host)
-> 2. [Port](Types#class-port)
-> 3. [Route](Types#class-route)
-> 4. [Hop](Types#class-hop)
+## Table of Contents
+* Namespace: [Discovery](Discovery)
+> 1. Class: [ARP Scan](Discovery#arp-scan-class)
+> 2. Class: [ICMP Scan](Discovery#icmp-scan-class)
+* Namespace: [Networking](Networking)
+> 1. Class: [IPHelper](Networking#iphelper-class)
+> 2. Class: [Traceroute](Networking#traceroute-class)
+* Namespace: [Types](Types)
+> 1. Class: [Host](Types#class-host)
+> 2. Class: [Port](Types#class-port)
+> 3. Class: [Route](Types#class-route)
+> 4. Class: [Hop](Types#class-hop)
+
+## Usage
+Examples of how to use the classes provided by NetInspectLib can be found on their respective pages
