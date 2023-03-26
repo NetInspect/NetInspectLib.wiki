@@ -5,7 +5,7 @@
 > 2. [ICMP Scan](Discovery#icmp-scan-class)
 * [Networking](Networking)
 > 1. [IPHelper](Networking#iphelper-class)
-> 2. [Taceroute](Networking#traceroute-class)
+> 2. [Traceroute](Networking#traceroute-class)
 * [Types](Types)
 > 1. [Host](Types#class-host)
 > 2. [Port](Types#class-port)
