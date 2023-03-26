@@ -1,0 +1,115 @@
+# Networking Namespace
+Namespace containing Networking related classes
+
+## IPHelper Class
+
+The `IPHelper` class provides utility methods for working with network IP addresses and network adapter information in Windows.
+
+### Methods
+`public static extern int GetAdaptersInfo(IntPtr pAdapterInfo, ref uint pOutBufLen)`
+
+This method is used to retrieve information about network adapters installed on the local computer. It is declared as an external method and makes use of the iphlpapi.dll library.
+* pAdapterInfo: A pointer to a buffer that receives the adapter information.
+* pOutBufLen: A pointer to a variable that specifies the size of the buffer pointed to by pAdapterInfo. When the function returns, this variable contains the size of the buffer that was required to hold the adapter information.
+
+`public static IPAddress GetNetworkAddress(IPAddress address, IPAddress subnetMask)`
+
+This method returns the network address given an IP address and a subnet mask.
+* address: The IP address.
+* subnetMask: The subnet mask.
+
+`public static IPAddress GetMask(int cidr)`
+
+This method returns the subnet mask given the number of bits in CIDR notation.
+* cidr: The number of bits in CIDR notation.
+
+`public static IPAddress GetAddress(IPAddress netAddr, int cidr, int host)`
+This method returns an IP address given a network address, the number of bits in CIDR notation, and the host number.
+* netAddr: The network address.
+* cidr: The number of bits in CIDR notation.
+* host: The host number.
+
+### Constants
+
+`public const int ERROR_BUFFER_OVERFLOW = 111;`
+This constant indicates that the buffer passed to GetAdaptersInfo is not large enough to hold the adapter information.
+
+`public const int NO_ERROR = 0;`
+This constant indicates that the operation was successful.
+
+`public const int MAX_ADAPTER_NAME_LENGTH = 256;`
+This constant specifies the maximum length of a network adapter name.
+
+`public const int MAX_ADAPTER_DESCRIPTION_LENGTH = 128;`
+This constant specifies the maximum length of a network adapter description.
+
+`public const int MAX_ADAPTER_ADDRESS_LENGTH = 8;`
+This constant specifies the maximum length of a network adapter address.
+
+### Structs
+
+`public struct IP_ADAPTER_INFO`
+This struct contains information about a network adapter.
+* `Next`: A pointer to the next adapter in a linked list of adapters.
+* `ComboIndex`: The combination of the adapter's index and type.
+* `AdapterName`: The name of the adapter.
+* `Description`: A description of the adapter.
+* `AddressLength`: The length of the adapter's address.
+* `Address`: The adapter's address.
+* `Index`: The adapter's index.
+* `Type`: The adapter's type.
+* `DhcpEnabled`: Whether DHCP is enabled for the adapter.
+* `CurrentIpAddress`: A pointer to the adapter's current IP address.
+* `IpAddressList`: A linked list of the adapter's IP addresses.
+* `GatewayList`: A linked list of the adapter's gateways.
+* `DhcpServer`: The IP address of the DHCP server for the adapter.
+* `HaveWins`: Whether the adapter has WINS.
+* `PrimaryWinsServer`: The IP address of the primary WINS server for the adapter.
+* `SecondaryWinsServer`: The IP address of the secondary WINS server for the adapter.
+* `LeaseObtained`: The time at which the adapter obtained its DHCP lease.
+* `LeaseExpires`: The time at which the adapter's DHCP lease expires.
+
+`public struct IP_ADDR_STRING`
+This struct contains information about an IP address.
+* `Next`: A pointer to the next IP address in a linked list of IP addresses.
+* `IpAddress`: The IP address.
+* `IpMask`: The IP mask
+
+### Fields
+
+* ERROR_BUFFER_OVERFLOW: This constant has a value of 111, which is a Win32 error code indicating that a buffer supplied to a function was not large enough to accommodate the data requested.
+* NO_ERROR: This constant has a value of 0 and is used to indicate that a function has completed successfully.
+* MAX_ADAPTER_NAME_LENGTH: This constant has a value of 256 and represents the maximum length of a network adapter name.
+* MAX_ADAPTER_DESCRIPTION_LENGTH: This constant has a value of 128 and represents the maximum length of a network adapter description.
+* MAX_ADAPTER_ADDRESS_LENGTH: This constant has a value of 8 and represents the maximum length of a network adapter hardware address.
+
+***
+## Traceroute Class
+
+The Traceroute class is a C# class that performs a traceroute to a specified hostname with a specified maximum number of hops. It implements the IEnumerable interface to allow enumeration of the individual hops in the traceroute.
+
+### Public Properties
+`route` (Route): The Route object that contains the list of hops in the traceroute.
+### Public Methods
+`DoTraceroute(string hostname, int maxHops)`: Performs a traceroute to the specified hostname with the specified maximum number of hops. Returns a boolean indicating whether the traceroute was successful. If successful, the list of hops is stored in the route property of the Traceroute object.
+### Public Interfaces
+`IEnumerable`: Provides an enumerator that iterates through the hops in the traceroute.
+
+### Example Usage
+```csharp
+Traceroute traceroute = new Traceroute();
+
+if (traceroute.DoTraceroute("example.com", 30))
+{
+    foreach (var hop in traceroute)
+    {
+        Console.WriteLine($"{hop.number} {hop.address} {hop.time}");
+    }
+}
+else
+{
+    Console.WriteLine("Traceroute failed.");
+}
+
+```
+This code creates a Traceroute object and calls the DoTraceroute method to perform a traceroute to example.com with a maximum of 30 hops. If the traceroute is successful, it then enumerates through the hops in the traceroute and prints them to the console. If the traceroute fails, it prints a message indicating the failure.
