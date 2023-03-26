@@ -9,14 +9,15 @@ The PortScan class allows scanning multiple hosts and their ports in parallel us
 * results: A list of Host objects representing the scan results.
 
 ### Methods
-* DoPortScan(string ipAddress, string portRange): Initiates a port scan on the specified IP address or range of IP addresses and ports. Returns a boolean value indicating whether the operation was successful.
+* `DoPortScan(string ipAddress, string portRange)`: Initiates a port scan on the specified IP address or range of IP addresses and ports. Returns a boolean value indicating whether the operation was successful.
 
-* ResolveAddresses(string input): Resolves the input to a list of IP addresses. The input can be a single IP address or a subnet in CIDR notation.
+* `ResolveAddresses(string input)`: Resolves the input to a list of IP addresses. The input can be a single IP address or a subnet in CIDR notation.
 
-* ParsePortRange(string portRange): Parses the port range string and returns a list of integers representing the ports to be scanned.
-CheckPortStatus(string address, int port, int timeoutMilliseconds): Checks whether a port is open on a given IP address within the specified timeout in milliseconds.
+* `ParsePortRange(string portRange)`: Parses the port range string and returns a list of integers representing the ports to be scanned.
 
-* PingIPAddress(string ipAddress): Pings the specified IP address to check if it is reachable.
+* `CheckPortStatus(string address, int port, int timeoutMilliseconds)`: Checks whether a port is open on a given IP address within the specified timeout in milliseconds.
+
+* `PingIPAddress(string ipAddress)`: Pings the specified IP address to check if it is reachable.
 
 ### Example Usage
 
