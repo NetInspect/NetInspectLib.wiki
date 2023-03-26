@@ -3,9 +3,9 @@
 * [Discovery](Discovery)
 > 1. [ARP Scan](Discovery#arp-scan-class)
 > 2. [ICMP Scan](Discovery#icmp-scan-class)
-* Networking
-> 1. [IPHelper](IPHelper)
-> 2. [Taceroute](Traceroute)
+* [Networking](Networking)
+> 1. [IPHelper](Networking#iphelper-class)
+> 2. [Taceroute](Networking#traceroute-class)
 * Types
 > 1. [Host](Host)
 > 2. [Port](Port)
