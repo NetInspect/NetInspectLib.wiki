@@ -1,8 +1,8 @@
 # Welcome to the NetInspect Library wiki!
 
-* Discovery
-> 1. [ARP Scan](ARPScan)
-> 2. [ICMP Scan](ICMPScan)
+* [Discovery](Discovery)
+> 1. [ARP Scan](Discovery#arp-scan-class)
+> 2. [ICMP Scan](Discovery#icmp-scan-class)
 * Networking
 > 1. [IPHelper](IPHelper)
 > 2. [Taceroute](Traceroute)
