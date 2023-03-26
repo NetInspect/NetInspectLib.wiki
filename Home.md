@@ -6,8 +6,8 @@
 * [Networking](Networking)
 > 1. [IPHelper](Networking#iphelper-class)
 > 2. [Taceroute](Networking#traceroute-class)
-* Types
-> 1. [Host](Host)
-> 2. [Port](Port)
-> 3. [Route](Route)
-> 4. [Hop](Hop)
+* [Types](Types)
+> 1. [Host](Types#class-host)
+> 2. [Port](Types#class-port)
+> 3. [Route](Types#class-route)
+> 4. [Hop](Types#class-hop)
