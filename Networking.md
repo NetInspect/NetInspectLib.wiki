@@ -98,10 +98,11 @@ The Traceroute class is a C# class that performs a traceroute to a specified hos
 ### Example Usage
 ```csharp
 Traceroute traceroute = new Traceroute();
-
-if (traceroute.DoTraceroute("example.com", 30))
+Task<bool> trace = traceroute.DoTraceroute("www.google.com", 30);
+bool success = await trace;
+if (success)
 {
-    foreach (var hop in traceroute)
+    foreach (Hop hop in traceroute)
     {
         Console.WriteLine($"{hop.number} {hop.address} {hop.time}");
     }
