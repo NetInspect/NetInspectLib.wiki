@@ -6,8 +6,11 @@ NetInspectLib is a C# library written in dotNET 7 that provides an easy interfac
 > 1. Class: [ARP Scan](Discovery#arp-scan-class)
 > 2. Class: [ICMP Scan](Discovery#icmp-scan-class)
 * Namespace: [Networking](Networking)
-> 1. Class: [IPHelper](Networking#iphelper-class)
-> 2. Class: [Traceroute](Networking#traceroute-class)
+> * Utilities
+> > 1. Class: [IPHelper](Networking#iphelper-class)
+> > 2. Class: [Port Utility](Networking#)
+> * Classes
+> > 1. Class: [Traceroute](Networking#traceroute-class)
 * Namespace: [Types](Types)
 > 1. Class: [Host](Types#class-host)
 > 2. Class: [Port](Types#class-port)
