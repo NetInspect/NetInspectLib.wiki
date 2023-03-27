@@ -98,3 +98,16 @@ Hop hop1 = new Hop(1, "192.168.0.1", "10ms");
 Console.WriteLine($"Hop {hop1.number}: {hop1.address} - {hop1.time}");
 // Output: Hop 1: 192.168.0.1 - 10ms
 ```
+
+***
+## Class: Connection
+Connection class represents a network connection between two endpoints.
+
+### Properties
+* `LocalEndPoint`: A read-only property that returns the local endpoint of the connection. It is of type IPEndPoint.
+* `RemoteEndPoint`: A read-only property that returns the remote endpoint of the connection. It is of type IPEndPoint.
+* `State`: A read-only property that returns the state of the connection. It is of type TcpState.
+* `ProcessName`: A read-only property that returns the name of the process that is associated with the connection. It is of type string.
+
+Constructor:
+* `Connection(IPEndPoint localEndPoint, IPEndPoint remoteEndPoint, TcpState state, string processName)`: A constructor that creates a new instance of the Connection class with the specified local endpoint, remote endpoint, connection state, and process name.
