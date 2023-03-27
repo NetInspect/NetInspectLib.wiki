@@ -84,6 +84,17 @@ This struct contains information about an IP address.
 * MAX_ADAPTER_ADDRESS_LENGTH: This constant has a value of 8 and represents the maximum length of a network adapter hardware address.
 
 ***
+## PortUtility Class
+This class provides a method to get the process ID of the application that is listening on a specific port.
+
+### Fields
+
+`MIB_TCPROW_OWNER_PID`: a private nested struct that defines the layout of the TCP row information returned by the Win32 API call.
+### Methods:
+
+`GetProcessIdByPort(int port)`: a public static method that takes an integer port number as input and returns the process ID of the application that is listening on that port. The method internally calls the Win32 API function GetExtendedTcpTable to retrieve a list of all TCP connections with their respective process IDs. The method then iterates over the list to find the row that matches the specified port number and returns its process ID. If no matching row is found, the method returns -1.
+
+***
 ## Traceroute Class
 
 The Traceroute class is a C# class that performs a traceroute to a specified hostname with a specified maximum number of hops. It implements the IEnumerable interface to allow enumeration of the individual hops in the traceroute.
