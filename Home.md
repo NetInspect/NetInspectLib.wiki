@@ -18,6 +18,7 @@ NetInspectLib is a C# library written in dotNET 7 that provides an easy interfac
 > 2. Class: [Port](Types#class-port)
 > 3. Class: [Route](Types#class-route)
 > 4. Class: [Hop](Types#class-hop)
+> 5. Class: [Connection](Types#class-connection)
 * Namespace: [Scanning](Scanning)
 > 1. Class: [Port Scan](Scanning#port-scan-class)
 > 2. Class: [UDP Scan](Scanning#udp-scan-class)
