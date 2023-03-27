@@ -2,6 +2,8 @@
 NetInspectLib is a C# library written in dotNET 7 that provides an easy interface to various network admin tasks, like Host Discovery, Host Scanning, Traceroute's etc. This library can be used by software developers who want to incorporate networking functionality into their applications.
 
 ## Table of Contents
+* Namespace: [Analysis](Analysis)
+> 1. Class: [Traffic Analysis](Analysis#traffic-analysis-class)
 * Namespace: [Discovery](Discovery)
 > 1. Class: [ARP Scan](Discovery#arp-scan-class)
 > 2. Class: [ICMP Scan](Discovery#icmp-scan-class)
