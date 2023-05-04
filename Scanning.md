@@ -3,39 +3,40 @@
 Namespace containing classes related to scanning 
 
 ## Port Scan Class
-The PortScan class allows scanning multiple hosts and their ports in parallel using asynchronous programming to improve performance. The class consists of the following public methods and properties:
+The PortScan class allows scanning multiple hosts and their ports to discover open ports/services on a network.
 
 ### Properties
-* results: A list of Host objects representing the scan results.
+* Results: A list of Host objects representing the scan results.
 
 ### Methods
-* `DoPortScan(string ipAddress, string portRange)`: Initiates a port scan on the specified IP address or range of IP addresses and ports. Returns a boolean value indicating whether the operation was successful.
+* `DoScan(string networkMask, string portRange)`: This method initiates the scan by taking a network mask and a range of ports as input. It first performs a host discovery using the ICMP protocol, then scans each discovered host for open ports using the TCP protocol. The method returns a boolean indicating whether the scan was successful or not.
 
-* `ResolveAddresses(string input)`: Resolves the input to a list of IP addresses. The input can be a single IP address or a subnet in CIDR notation.
+* `ScanHost(Host host, IEnumerable<int> ports)`
+This method takes a `Host` object and a list of ports to scan as input. It uses multi-threading to scan each port in the list simultaneously. The method returns the `Host` object with its open ports added to its list of ports.
 
-* `ParsePortRange(string portRange)`: Parses the port range string and returns a list of integers representing the ports to be scanned.
+* `ScanPort(Host host, int portNum)`
+This method takes a `Host` object and a port number to scan as input. It uses the TCP protocol to attempt to connect to the specified port on the specified host. If the connection is successful, the method returns a `Port` object representing the open port. Otherwise, it returns `null`.
 
 * `CheckPortStatus(string address, int port, int timeoutMilliseconds)`: Checks whether a port is open on a given IP address within the specified timeout in milliseconds.
 
-* `PingIPAddress(string ipAddress)`: Pings the specified IP address to check if it is reachable.
+* `ParsePortRange(string portRange)`
+This method takes a string representing a range of ports as input and returns a list of integers representing the individual ports to scan. The input string can be in the format of a single port number or a range of port numbers separated by a hyphen (-) or a comma (,). If the input string is null or empty, the method returns a list of integers representing the ports from 1 to 1024. If the input string cannot be parsed, the method returns an empty list.
 
 ### Example Usage
 
 ```csharp
-PortScan portScan = new PortScan();
-
-string targetIp = "192.168.1.12";
-string targetPort = "1-1024";
-
-var results = await portScan.DoPortScan(targetIp ,targetPort);
-foreach (var host in portScan.results)
+PortScan scanner = new PortScan();
+await scanner.DoScan("192.168.1.0/24", "1-1024");
+List<Host> hosts = scanner.results;
+foreach (Host host in hosts)
 {
-  Console.WriteLine(host.GetIPAddress());
-  foreach (var port in host.GetPorts())
-  {
-     Console.WriteLine($"\t{port.Number} \t: {port.Name}");
-  }
+    Console.WriteLine($"Host: {host.GetIPAddress()}");
+    foreach (Port port in host.GetPorts())
+    {
+        Console.WriteLine($"  Port: {port.Number}");
+    }
 }
+
 ```
 The example above demonstrates how to use the PortScan class to scan a single IP address and a range of ports. 
 
