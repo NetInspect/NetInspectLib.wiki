@@ -9,7 +9,7 @@ The PortScan class allows scanning multiple hosts and their ports to discover op
 * Results: A list of Host objects representing the scan results.
 
 ### Methods
-* `DoScan(string networkMask, string portRange)`: This method initiates the scan by taking a network mask and a range of ports as input. It first performs a host discovery using the ICMP protocol, then scans each discovered host for open ports using the TCP protocol. The method returns a boolean indicating whether the scan was successful or not.
+* `DoPortScan(string networkMask, string portRange)`: This method initiates the scan by taking a network mask and a range of ports as input. It first performs a host discovery using the ICMP protocol, then scans each discovered host for open ports using the TCP protocol. The method returns a boolean indicating whether the scan was successful or not.
 
 * `ScanHost(Host host, IEnumerable<int> ports)`
 This method takes a `Host` object and a list of ports to scan as input. It uses multi-threading to scan each port in the list simultaneously. The method returns the `Host` object with its open ports added to its list of ports.
@@ -26,7 +26,7 @@ This method takes a string representing a range of ports as input and returns a 
 
 ```csharp
 PortScan scanner = new PortScan();
-await scanner.DoScan("192.168.1.0/24", "1-1024");
+await scanner.DoPortScan("192.168.1.0/24", "1-1024");
 List<Host> hosts = scanner.results;
 foreach (Host host in hosts)
 {
