@@ -125,3 +125,47 @@ else
 
 ```
 This code creates a Traceroute object and calls the DoTraceroute method to perform a traceroute to example.com with a maximum of 30 hops. If the traceroute is successful, it then enumerates through the hops in the traceroute and prints them to the console. If the traceroute fails, it prints a message indicating the failure.
+
+## DNS Scan Class
+The DnsLookup class provides methods to perform DNS lookups and retrieve DNS records. It utilizes the Google DNS-over-HTTPS API to query DNS information.
+
+### Public Properties
+DoDNSLookup(string domainOrIp, string queryType)
+This method performs a DNS lookup for the specified domain or IP address and returns a list of DNS records.
+
+#### Parameters:
+`domainOrIp (string):` The domain name or host IP for the DNS lookup. It can also be an IP address for reverse lookup.
+`queryType (string, optional):` The DNS record type to query. It can be one of the following: 
+
+"A", "NS", "CNAME", "SOA", "PTR", "MX", "TXT", "AAAA", "OPT", "CAA", "ANY". 
+
+#### Returns:
+`Task<List<DnsRecord>>:` A task that represents the asynchronous operation. The result is a list of DnsRecord objects representing the DNS records.
+
+#### DnsRecord Class
+The DnsRecord class represents a DNS record with the following properties:
+
+`Name (string):` The name of the record.
+`Type (string):` The type of the record.
+`TTL (int):` The time-to-live (TTL) value of the record.
+`Data (string):` The data associated with the record.
+
+
+### Example Usage
+```csharp
+DnsLookup dnsLookup = new DnsLookup();
+string domain = "example.com";
+string queryType = "A"; // Query A records
+
+List<DnsRecord> dnsRecords = await dnsLookup.DoDNSLookup(domain, queryType);
+
+foreach (DnsRecord record in dnsRecords)
+{
+    Console.WriteLine($"Name: {record.Name}");
+    Console.WriteLine($"Type: {record.Type}");
+    Console.WriteLine($"TTL: {record.TTL}");
+    Console.WriteLine($"Data: {record.Data}");
+    Console.WriteLine();
+}
+
+```
