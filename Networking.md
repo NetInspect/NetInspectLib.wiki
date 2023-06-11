@@ -131,11 +131,11 @@ The DnsLookup class provides methods to perform DNS lookups and retrieve DNS rec
 https://developers.google.com/speed/public-dns/docs/secure-transports) to query DNS information.
 
 ### Public Properties
-DoDNSLookup(string domainOrIp, string queryType)
+DoDNSLookup(string DomainName, string queryType)
 This method performs a DNS lookup for the specified domain or IP address and returns a list of DNS records.
 
 #### Parameters:
-`domainOrIp (string):` The domain name or host IP for the DNS lookup. It can also be an IP address for reverse lookup.
+`DomainName(string):` The domain name or host IP for the DNS lookup. It can also be an IP address for reverse lookup.
 `queryType (string, optional):` The DNS record type to query. It can be one of the following: 
 
 "A", "NS", "CNAME", "SOA", "PTR", "MX", "TXT", "AAAA", "OPT", "CAA", "ANY". 
