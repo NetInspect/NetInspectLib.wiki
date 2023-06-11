@@ -127,7 +127,8 @@ else
 This code creates a Traceroute object and calls the DoTraceroute method to perform a traceroute to example.com with a maximum of 30 hops. If the traceroute is successful, it then enumerates through the hops in the traceroute and prints them to the console. If the traceroute fails, it prints a message indicating the failure.
 
 ## DNS Scan Class
-The DnsLookup class provides methods to perform DNS lookups and retrieve DNS records. It utilizes the Google DNS-over-HTTPS API to query DNS information.
+The DnsLookup class provides methods to perform DNS lookups and retrieve DNS records. It utilizes the [Google DNS-over-HTTPS API](
+https://developers.google.com/speed/public-dns/docs/secure-transports) to query DNS information.
 
 ### Public Properties
 DoDNSLookup(string domainOrIp, string queryType)
@@ -150,6 +151,7 @@ The DnsRecord class represents a DNS record with the following properties:
 `TTL (int):` The time-to-live (TTL) value of the record.
 `Data (string):` The data associated with the record.
 
+The `type` yields int value and is converted using a switch case. For number references please see [IANA DNS parameters.](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-4)
 
 ### Example Usage
 ```csharp
@@ -169,3 +171,15 @@ foreach (DnsRecord record in dnsRecords)
 }
 
 ```
+
+## Whois Scan Class
+The whois scan queries Iana's whois server by connecting via a TCP client. Using `streamwriter` and `streamreader` to grab the results to be able to fill in our frontend WPF output.
+
+### Example Usage
+``csharp
+Whois whois = new Whois();
+string result = whois.Lookup("Google.com");
+Console.WriteLine(result);
+
+```
+
