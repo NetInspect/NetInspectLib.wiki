@@ -176,7 +176,8 @@ foreach (DnsRecord record in dnsRecords)
 The whois scan queries Iana's whois server by connecting via a TCP client. Using `streamwriter` and `streamreader` to grab the results to be able to fill in our frontend WPF output.
 
 ### Example Usage
-``csharp
+
+```csharp
 Whois whois = new Whois();
 string result = whois.Lookup("Google.com");
 Console.WriteLine(result);
