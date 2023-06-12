@@ -163,10 +163,10 @@ List<DnsRecord> dnsRecords = await dnsLookup.DoDNSLookup(domain, queryType);
 
 foreach (DnsRecord record in dnsRecords)
 {
-    Console.WriteLine($"Name: {record.Name}");
-    Console.WriteLine($"Type: {record.Type}");
-    Console.WriteLine($"TTL: {record.TTL}");
-    Console.WriteLine($"Data: {record.Data}");
+    Console.WriteLine($"Name: {record.A_Name}");
+    Console.WriteLine($"Type: {record.A_RecordType}");
+    Console.WriteLine($"TTL: {record.A_TTL}");
+    Console.WriteLine($"Data: {record.A_Data}");
     Console.WriteLine();
 }
 
