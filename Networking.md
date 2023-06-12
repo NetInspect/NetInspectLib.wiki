@@ -94,6 +94,7 @@ This class provides a method to get the process ID of the application that is li
 
 `GetProcessIdByPort(int port)`: a public static method that takes an integer port number as input and returns the process ID of the application that is listening on that port. The method internally calls the Win32 API function GetExtendedTcpTable to retrieve a list of all TCP connections with their respective process IDs. The method then iterates over the list to find the row that matches the specified port number and returns its process ID. If no matching row is found, the method returns -1.
 
+`ParsePortRange(string portRange)`: a method that tries to parse the input of a range of ports. If left empty then the default range of `1-1024` will be used. Accepted input types include, the use of `-` or `,` for example, `80-100` or `80,100,22,21,443` 
 ***
 ## Traceroute Class
 
